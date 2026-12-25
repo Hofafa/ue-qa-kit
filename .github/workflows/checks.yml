@@ -1,0 +1,30 @@
+name: Checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit and process tests
+        run: python -B -m unittest -v
+      - name: Desktop smoke test
+        if: runner.os == 'Windows'
+        run: python -B test_desktop.py --smoke
+      - name: Offline examples
+        run: |
+          python qa.py rig sample.json rules.json
+          python qa.py assets sample.json
+          python qa.py perf frames.csv --baseline frames.csv

@@ -10,3 +10,11 @@
 !/sample.json
 !/rules.json
 !/frames.csv
+!/.github/
+!/.github/workflows/
+!/.github/workflows/checks.yml
+!/desktop.py
+!/test_desktop.py
+!/demo.svg
+!/CHANGELOG.md
+!/CONTRIBUTING.md

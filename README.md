@@ -1,5 +1,19 @@
 # UE QA Kit
 
+[![Checks](https://github.com/Hofafa/ue-qa-kit/actions/workflows/checks.yml/badge.svg)](https://github.com/Hofafa/ue-qa-kit/actions/workflows/checks.yml) · [Release notes](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)
+
+![Example report for the four synthetic frames bundled in the kit](demo.svg)
+
+## Desktop quick start
+
+From the extracted folder, run **python desktop.py** with Python 3.10+ and Tk. Click **Load demo** for a passing frame-time chart. Change the budget to 14 ms and click **Run check**. The p95 bar turns orange and the report flags the regression. Export the result as JSON or reproduce it in a terminal.
+
+    python qa.py perf frames.csv --budget 14
+
+Switch to **Mesh budgets** and set Max triangles to 10 for another intentional failure. For **Rig validation**, use the sample catalog and rules as supplied. File paths in the desktop app resolve relative to the kit directory. For executables, browse to a trusted local file and enter arguments as a JSON list, for example ["-V"] for Python. The desktop asks for confirmation before launching a build or play command.
+
+## Command line
+
 Five local quality checks for Unreal teams. Run them from a terminal or a private CI worker with Python 3.10+ and the standard library. The included examples are synthetic. No account or network service is required.
 
 ## Try it in one minute
@@ -23,7 +37,7 @@ Run export_registry.py inside Unreal Editor with Python scripting enabled after 
 
     python qa.py perf current.csv --column FrameTime --baseline previous.csv --tolerance 5
 
-Supply clean UTF-8 CSV with a single header and one positive time in milliseconds per frame. Remove metadata and footer rows first. Use the same hardware, scene and warmup for both runs. The report includes nearest-rank percentiles, maximum and count over budget. A p95 above the budget or more than 5 percent above baseline fails by default.
+Supply clean UTF-8 CSV with a single header and one positive time in milliseconds per frame. The reader skips a repeated header and stops at [HasHeaderRowAtEnd]. Remove other metadata before analysis. Use the same hardware, scene and warmup for both runs. The report includes nearest-rank percentiles, maximum and count over budget. A p95 above the budget or more than 5 percent above baseline fails by default.
 
 ## Coordinate builds and smoke tests
 
@@ -38,7 +52,7 @@ Optional --capture C:/QA/frame.png before -- requests a startup HighResShot via 
 
 ## Validation and privacy
 
-The offline suite uses real child processes, a fake editor registry and simulated game logs. Editor export, game launch and startup screenshot are experimental. Validate them on a disposable project before using release gates.
+See [validation limits](CHANGELOG.md) for engine coverage. The offline suite uses real child processes, a fake editor registry and simulated game logs. Editor export, game launch and startup screenshot are experimental. Validate them on a disposable project before using release gates.
 
 Keep exports, rules, logs, screenshots and command lines private. The allowlist in .gitignore protects new files only. Never replace tracked examples with project data. Parser errors and CI command echoes may reveal arguments. Use synthetic reproductions for issues and include a regression test with changes.
 

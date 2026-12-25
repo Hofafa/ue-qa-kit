@@ -41,11 +41,23 @@ def audit(rows, limits):
 def stats(path, column, budget):
     frames = []
     with open(path, encoding="utf-8-sig", newline="") as src:
-        reader = csv.DictReader(src)
-        if (reader.fieldnames or []).count(column) != 1:
+        reader = csv.reader(src)
+        header = next(reader, [])
+        if header.count(column) != 1:
             raise ValueError
+        index = header.index(column)
         for row in reader:
-            ms = float(row[column])
+            if not row:
+                continue
+            if row[0].lower() == "[hasheaderrowatend]":
+                break
+            if row[0] == header[0] and column in row and frames:
+                if row.index(column) != index:
+                    raise ValueError
+                continue
+            if len(row) <= index:
+                raise ValueError
+            ms = float(row[index])
             if not math.isfinite(ms) or ms <= 0:
                 raise ValueError
             frames.append(ms)

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="320" viewBox="0 0 1040 320" role="img" aria-labelledby="title desc">
+<title id="title">UE QA Kit example frame timing report</title>
+<desc id="desc">Synthetic frame times of 12, 13, 14 and 16 milliseconds pass the 16.67 millisecond budget.</desc>
+<rect width="1040" height="320" rx="16" fill="#0e1520"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#edf4fc">
+<text x="44" y="51" font-size="16" font-weight="bold" letter-spacing="3" fill="#67e4c4">UE QA KIT  /  1.0</text>
+<text x="44" y="112" font-size="38" font-weight="bold">Frame timing</text>
+<text x="44" y="148" font-size="18" fill="#a4b8cd">frames.csv   /   4 synthetic frames</text>
+<rect x="44" y="190" width="102" height="36" rx="18" fill="#163b3a"/>
+<text x="61" y="214" font-size="16" font-weight="bold" fill="#67e4c4">PASSED</text>
+<text x="44" y="275" font-size="19" font-family="monospace">python qa.py perf frames.csv</text>
+<rect x="462" y="26" width="550" height="268" rx="12" fill="#172331"/>
+<g fill="#a4b8cd" font-size="16"><text x="490" y="65">FRAME TIME  /  MS</text><text x="731" y="65">16.67 ms budget</text>
+<text x="490" y="111">P50</text><text x="490" y="156">P95</text><text x="490" y="201">P99</text><text x="490" y="246">MAX</text></g>
+<path stroke="#67e4c4" stroke-width="14" d="M555 105h234M555 150h288M555 195h288M555 240h288"/>
+<path stroke="#edf4fc" stroke-dasharray="4 4" d="M855 80v184"/>
+<g font-family="monospace" font-size="18"><text x="908" y="111">13.00</text><text x="908" y="156">16.00</text><text x="908" y="201">16.00</text><text x="908" y="246">16.00</text></g></g></svg>

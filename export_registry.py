@@ -4,8 +4,11 @@ from pathlib import Path
 import unreal
 
 registry = unreal.AssetRegistryHelpers.get_asset_registry()
-registry.search_all_assets(True)
-registry.wait_for_completion()
+if hasattr(registry, "scan_paths_synchronous"):
+    registry.scan_paths_synchronous(["/Game"], True)
+else:
+    registry.search_all_assets(True)
+    registry.wait_for_completion()
 rows = {}
 for item in registry.get_assets_by_path("/Game", recursive=True):
     kind = str(item.asset_class_path.asset_name)

@@ -22,7 +22,7 @@ class Commands(unittest.TestCase):
     def test_examples(self):
         self.invoke(0, "rig", "sample.json", "rules.json")
         self.invoke(0, "assets", "sample.json")
-        self.invoke(0, "build", "--", sys.executable, "-c", "print('HiddenLabel')")
+        self.invoke(0, "build", "--resource", "unit-build", "--", sys.executable, "-c", "print('HiddenLabel')")
 
     def test_budgets(self):
         for option, value in [("--max-triangles","11"), ("--max-materials","0"),
@@ -39,9 +39,15 @@ class Commands(unittest.TestCase):
             csv.write_text("FrameTime\nnan\n")
             self.invoke(2, "perf", csv)
 
+    def test_profiler_footer(self):
+        with tempfile.TemporaryDirectory() as folder:
+            csv = Path(folder, "capture.csv")
+            csv.write_text("FrameTime,Events\n12,A\n13,B\nFrameTime,Events\n[HasHeaderRowAtEnd],1,[commandline],HiddenLabel\n")
+            self.assertEqual(self.invoke(0, "perf", csv)["frames"], 2)
+
     def test_build(self):
-        self.invoke(1, "build", "--", sys.executable, "-c", "exit(3)")
-        self.invoke(1, "build", "--timeout", "0.2", "--", sys.executable,
+        self.invoke(1, "build", "--resource", "unit-build", "--", sys.executable, "-c", "exit(3)")
+        self.invoke(1, "build", "--resource", "unit-build", "--timeout", "0.2", "--", sys.executable,
                     "-c", "import time; time.sleep(3)")
 
     def test_concurrency(self):
@@ -57,13 +63,13 @@ class Commands(unittest.TestCase):
                            (1, "LogTemp: HiddenLabel\nLogX: Error: bad\nLog file closed")]:
             script = ("import sys,pathlib; pathlib.Path(sys.argv[-1].split('=',1)[1])"
                       f".write_text({text!r})")
-            self.invoke(code, "play", "--expect", "HiddenLabel", "--", sys.executable,
+            self.invoke(code, "play", "--resource", "unit-play", "--expect", "HiddenLabel", "--", sys.executable,
                         "-c", script)
 
     def test_capture(self):
         with tempfile.TemporaryDirectory() as tmp:
             image = Path(tmp, "frame.png")
-            command = ["play", "--expect", "Ready", "--capture", image, "--", sys.executable, "-V"]
+            command = ["play", "--resource", "unit-play", "--expect", "Ready", "--capture", image, "--", sys.executable, "-V"]
             image.write_bytes(b"existing")
             self.invoke(2, *command)
             self.assertEqual(image.read_bytes(), b"existing")
