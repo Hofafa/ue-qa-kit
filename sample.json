@@ -1,0 +1,5 @@
+{"assets":{
+  "SampleCube":{"type":"StaticMesh","Triangles":"12","Materials":"1","LODs":"1","CollisionPrims":"1"},
+  "SampleBody":{"type":"SkeletalMesh","Skeleton":"RigA"},
+  "SampleWalk":{"type":"AnimSequence","Skeleton":"RigA","SequenceLength":"1.2"}
+}}

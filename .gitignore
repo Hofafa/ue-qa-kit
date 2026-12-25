@@ -1,0 +1,12 @@
+*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/export_registry.py
+!/qa.py
+!/rigcheck.py
+!/test_qa.py
+!/test_rigcheck.py
+!/sample.json
+!/rules.json
+!/frames.csv
